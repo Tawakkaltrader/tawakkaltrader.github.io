@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#17663a"><style>body{margin:0}</style>
+<title>توکل دکان کھاتہ</title>
+<meta name="claude:search" content="Urdu and Sindhi shop ledger app for buying and selling: stock, purchases, sales, credit ledger, reports and bill sharing. Data stays on the phone.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+<style>
+/* RTL single column: summary, form, list; tabs fixed at bottom */
+:root{--bg:#f3f6f2;--card:#fff;--fg:#17251c;--mute:#5c6b61;--line:#d5ded6;--acc:#17663a;--on:#fff;--bad:#a8321f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101713;--card:#19221c;--fg:#e6efe8;--mute:#9cafa2;--line:#2d3b32;--acc:#62c98c;--on:#07200f;--bad:#f08a75;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101713;--card:#19221c;--fg:#e6efe8;--mute:#9cafa2;--line:#2d3b32;--acc:#62c98c;--on:#07200f;--bad:#f08a75;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.8 "Noto Naskh Arabic",serif;direction:rtl}
+#app{max-width:520px;margin:auto;padding-block:12px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:21px;margin:0}h2{font-size:18px;margin:18px 0 8px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;box-sizing:border-box;min-width:0}
+input,select,textarea{width:100%}
+button{cursor:pointer}button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+:focus-visible{outline:3px solid var(--acc)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}form .w{grid-column:1/-1}
+label{font-size:13px;color:var(--mute);min-width:0}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.row small{display:block;color:var(--mute)}
+.bad{color:var(--bad)}.good{color:var(--acc)}b{font-variant-numeric:tabular-nums}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+nav button{flex:1;border:0;padding:4px 0;font-size:13px}nav button.on{background:var(--acc);color:var(--on)}
+#msg{color:var(--bad);min-height:1.8em}
+</style>
+</head><body>
+<div id="app"><header><h1 id="h"></h1><button id="lang"></button></header><div id="msg" role="status"></div><main id="m"></main></div>
+<nav id="nav"></nav>
+<script>
+const L={
+ur:{app:"توکل دکان کھاتہ",other:"سنڌي",home:"خلاصہ",buy:"خرید",sell:"فروخت",stock:"اسٹاک",ledger:"کھاتہ",item:"مال کا نام",unit:"اکائی",qty:"مقدار",rate:"ریٹ",paid:"نقد ادا رقم",party:"پارٹی کا نام",save:"محفوظ کریں",saved:"محفوظ ہو گیا",today:"آج کی فروخت",tbuy:"آج کی خرید",profit:"اندازاً منافع",recv:"لینا ہے",give:"دینا ہے",total:"کل",need:"نام، مقدار اور ریٹ درست لکھیں",low:"اسٹاک میں اتنا مال نہیں",del:"حذف",sure:"پکا حذف؟",bill:"بل بھیجیں",copy:"بل کاپی کریں",copied:"کاپی ہو گیا",empty:"ابھی کوئی اندراج نہیں",got:"رقم وصول ہوئی",gave:"رقم ادا کی",amount:"رقم",recent:"حالیہ اندراج",backup:"بیک اپ",bk:"بیک اپ کاپی کریں",rs:"بیک اپ واپس لائیں",paste:"بیک اپ یہاں پیسٹ کریں",bad:"بیک اپ درست نہیں",fail:"فون میں محفوظ نہیں ہو سکا، بیک اپ لے لیں",bal:"باقی",more:"ادا رقم کل سے زیادہ ہے"},
+sd:{app:"توڪل دڪان کاتو",other:"اردو",home:"خلاصو",buy:"خريد",sell:"وڪرو",stock:"اسٽاڪ",ledger:"کاتو",item:"مال جو نالو",unit:"ايڪو",qty:"مقدار",rate:"اگهه",paid:"نقد ادا ٿيل رقم",party:"پارٽي جو نالو",save:"محفوظ ڪريو",saved:"محفوظ ٿي ويو",today:"اڄ جو وڪرو",tbuy:"اڄ جي خريد",profit:"اندازاً نفعو",recv:"وٺڻو آهي",give:"ڏيڻو آهي",total:"ڪل",need:"نالو، مقدار ۽ اگهه صحيح لکو",low:"اسٽاڪ ۾ ايترو مال ناهي",del:"ڊاهيو",sure:"پڪ ڊاهيو؟",bill:"بل موڪليو",copy:"بل ڪاپي ڪريو",copied:"ڪاپي ٿي ويو",empty:"اڃا ڪا داخلا ناهي",got:"رقم ملي",gave:"رقم ڏني",amount:"رقم",recent:"تازيون داخلائون",backup:"بيڪ اپ",bk:"بيڪ اپ ڪاپي ڪريو",rs:"بيڪ اپ واپس آڻيو",paste:"بيڪ اپ هتي پيسٽ ڪريو",bad:"بيڪ اپ صحيح ناهي",fail:"فون ۾ محفوظ نه ٿيو، بيڪ اپ وٺو",bal:"باقي",more:"ادا رقم ڪل کان وڌيڪ آهي"}};
+const units=["من","کلو","بوری","عدد"];
+let data=[],lang="ur",tab="home",armed=null;
+try{data=JSON.parse(localStorage.getItem("tx")||"[]");lang=localStorage.getItem("lang")||"ur"}catch(e){}
+const $=id=>document.getElementById(id),t=k=>L[lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fmt=n=>Math.round(n*100)/100==0?"0":(Math.round(n*100)/100).toLocaleString("en-US");
+const day=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function store(){try{localStorage.setItem("tx",JSON.stringify(data));return true}catch(e){return false}}
+function stock(list=data){const s={};for(const x of list){if(x.type=="pay")continue;const k=x.item+"|"+x.unit,o=s[k]||(s[k]={item:x.item,unit:x.unit,qty:0,bq:0,bv:0,sq:0,sv:0});const b=x.type=="buy";o.qty+=b?x.qty:-x.qty;if(b){o.bq+=x.qty;o.bv+=x.qty*x.rate}else{o.sq+=x.qty;o.sv+=x.qty*x.rate}}return s}
+function balances(){const b={};for(const x of data){if(!x.party)continue;let v=x.type=="pay"?(x.dir=="got"?-x.amount:x.amount):(x.qty*x.rate-x.paid)*(x.type=="sell"?1:-1);b[x.party]=(b[x.party]||0)+v}return b}
+function billText(x){return [t("app"),x.date,x.party,`${x.item}: ${fmt(x.qty)} ${x.unit} × ${fmt(x.rate)}`,`${t("total")}: ${fmt(x.qty*x.rate)}`,`${t("paid")}: ${fmt(x.paid)}`,`${t("bal")}: ${fmt(x.qty*x.rate-x.paid)}`].filter(Boolean).join("\n")}
+function rows(list){return list.length?list.slice().reverse().map(x=>`<div class="row"><div>${x.type=="pay"?`${t(x.dir)} — ${esc(x.party)}<small>${x.date}</small></div><b>${fmt(x.amount)}</b>`:`${t(x.type)}: ${esc(x.item)} ${fmt(x.qty)} ${esc(x.unit)}<small>${x.date} ${esc(x.party)}</small></div><b>${fmt(x.qty*x.rate)}</b>`}<span>${x.type=="sell"?`<a class="good" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(billText(x))}">${t("bill")}</a> <button data-copy="${x.id}">${t("copy")}</button> `:""}<button data-del="${x.id}">${t(armed==x.id?"sure":"del")}</button></span></div>`).join(""):`<p>${t("empty")}</p>`}
+const field=(n,l,type="text",extra="",cls="")=>`<label class="${cls}">${l}<input id="${n}" name="${n}" type="${type}" ${type=="number"?'step="any" min="0" inputmode="decimal"':""} ${extra}></label>`;
+const card=(l,v,c="")=>`<div class="row"><span>${l}</span><b class="${c}">${fmt(v)}</b></div>`;
+function render(){
+document.documentElement.lang=lang;$("h").textContent=t("app");$("lang").textContent=t("other");
+$("nav").innerHTML=["home","buy","sell","stock","ledger"].map(k=>`<button data-tab="${k}" class="${k==tab?"on":""}">${t(k)}</button>`).join("");
+const s=Object.values(stock()),b=Object.entries(balances());let h="";
+if(tab=="home"){const sum=ty=>data.filter(x=>x.type==ty&&x.date==day()).reduce((a,x)=>a+x.qty*x.rate,0);
+h=card(t("today"),sum("sell"))+card(t("tbuy"),sum("buy"))+card(t("profit"),s.reduce((a,o)=>a+(o.bq?o.sv-o.sq*o.bv/o.bq:0),0),"good")+card(t("recv"),b.reduce((a,[,v])=>a+Math.max(v,0),0),"good")+card(t("give"),b.reduce((a,[,v])=>a+Math.max(-v,0),0),"bad")+`<h2>${t("recent")}</h2>`+rows(data.slice(-10))+`<h2>${t("backup")}</h2><button id="bk">${t("bk")}</button><textarea id="bt" rows="3" placeholder="${t("paste")}" aria-label="${t("paste")}"></textarea><button id="rs">${t("rs")}</button>`}
+if(tab=="buy"||tab=="sell")h=`<h2>${t(tab)}</h2><form id="tx">${field("item",t("item"),"text",'list="il" required',"w")}<datalist id="il">${s.map(o=>`<option value="${esc(o.item)}">`).join("")}</datalist>${field("qty",t("qty"),"number","required")}<label>${t("unit")}<select id="unit" name="unit">${units.map(u=>`<option>${u}</option>`).join("")}</select></label>${field("rate",t("rate"),"number","required")}${field("paid",t("paid"),"number")}${field("party",t("party"),"text",'list="pl"',"w")}<datalist id="pl">${b.map(([n])=>`<option value="${esc(n)}">`).join("")}</datalist><div class="w" id="tot"></div><button class="go w">${t("save")}</button></form><h2>${t("recent")}</h2>`+rows(data.filter(x=>x.type==tab).slice(-10));
+if(tab=="stock")h=`<h2>${t("stock")}</h2>`+(s.length?s.map(o=>`<div class="row"><span>${esc(o.item)}</span><b>${fmt(o.qty)} ${esc(o.unit)}</b></div>`).join(""):`<p>${t("empty")}</p>`);
+if(tab=="ledger")h=`<h2>${t("ledger")}</h2>`+(b.length?b.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><b class="${v<0?"bad":"good"}">${v?t(v>0?"recv":"give"):""} ${fmt(Math.abs(v))}</b></div>`).join("")+`<form id="pay">${field("party",t("party"),"text",'list="pl" required',"w")}<datalist id="pl">${b.map(([n])=>`<option value="${esc(n)}">`).join("")}</datalist><label>${t("ledger")}<select id="dir" name="dir"><option value="got">${t("got")}</option><option value="gave">${t("gave")}</option></select></label>${field("amount",t("amount"),"number","required")}<button class="go w">${t("save")}</button></form><h2>${t("recent")}</h2>`+rows(data.filter(x=>x.type=="pay").slice(-10)):`<p>${t("empty")}</p>`);
+$("m").innerHTML=h}
+function copy(s){const fb=()=>{const a=document.createElement("textarea");a.value=s;$("m").prepend(a);a.select()};try{navigator.clipboard.writeText(s).then(()=>$("msg").textContent=t("copied"),fb)}catch(e){fb()}}
+document.addEventListener("click",e=>{const el=e.target.closest("button");if(!el)return;const d=el.dataset;
+if(el.id=="lang"){lang=lang=="ur"?"sd":"ur";try{localStorage.setItem("lang",lang)}catch(x){}render()}
+else if(d.tab){tab=d.tab;armed=null;$("msg").textContent="";render();scrollTo(0,0)}
+else if(d.copy)copy(billText(data.find(x=>x.id==d.copy)));
+else if(d.del){if(armed!=d.del){armed=+d.del;render();return}const next=data.filter(x=>x.id!=d.del);armed=null;if(Object.values(stock(next)).some(o=>o.qty<-1e-9)){$("msg").textContent=t("low")}else{data=next;$("msg").textContent=store()?"":t("fail")}render()}
+else if(el.id=="bk")copy(JSON.stringify(data));
+else if(el.id=="rs"){try{const n=JSON.parse($("bt").value);const ok=Array.isArray(n)&&n.every(x=>x&&Number.isFinite(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&(x.type=="pay"?Number.isFinite(x.amount):["buy","sell"].includes(x.type)&&[x.qty,x.rate,x.paid].every(Number.isFinite)));if(!ok)throw 0;data=n;$("msg").textContent=store()?t("saved"):t("fail");render()}catch(x){$("msg").textContent=t("bad")}}});
+document.addEventListener("input",e=>{const f=e.target.form;if(f&&f.id=="tx")$("tot").textContent=t("total")+": "+fmt((+f.qty.value||0)*(+f.rate.value||0))});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),m=$("msg");let x;
+if(f.id=="pay"){x={type:"pay",party:v.party.trim(),dir:v.dir,amount:+v.amount};if(!x.party||!(x.amount>0)){m.textContent=t("need");return}}
+else{const qty=+v.qty,rate=+v.rate,total=qty*rate,party=v.party.trim();x={type:tab,item:v.item.trim(),unit:v.unit,qty,rate,party,paid:v.paid===""?total:+v.paid};
+if(!x.item||!(qty>0)||!(rate>0)||(x.paid<total&&!party)){m.textContent=t("need");return}
+if(x.paid>total){m.textContent=t("more");return}
+if(tab=="sell"&&qty>(stock()[x.item+"|"+x.unit]?.qty||0)+1e-9){m.textContent=t("low");return}}
+x.id=Date.now();x.date=day();data.push(x);m.textContent=store()?t("saved"):t("fail");render()});
+render();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
